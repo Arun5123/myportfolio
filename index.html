@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#e62600">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e62600'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/face/p0.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -125,7 +126,7 @@ a{color:inherit}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 
 .stage{position:relative;align-self:end;justify-self:end;width:min(calc(100% + 12vw),920px,calc((min(100svh,880px) - 92px)*960/670))}
-.face{position:relative;aspect-ratio:960/670;cursor:pointer;overflow:hidden;
+.face{position:relative;aspect-ratio:960/670;cursor:pointer;overflow:hidden;background:url(assets/face/p0.webp) 0 0/400% 400% no-repeat;
   --mk:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent 0,#000 6%);
   -webkit-mask-image:var(--mk);mask-image:var(--mk);-webkit-mask-composite:source-in;mask-composite:intersect}
 .face canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s;will-change:transform}
@@ -739,7 +740,8 @@ if(matchMedia('(hover: none)').matches)hint.textContent='Tap me to say hi';
 
 // sprite pages: 4x4 frames of 640x447 each. Page 0 (resting smile + first poses) loads first, the "hi" wave last
 const FW=640,FH=447,NP=6,pages=[];
-const loadPage=i=>{if(pages[i])return pages[i];const im=new Image();im.decoding='async';im.src=`assets/face/p${i}.webp`;return pages[i]=im};
+const loadPage=i=>{if(pages[i])return pages[i];const im=new Image();im.src=`assets/face/p${i}.webp`;
+  const ok=()=>{im.ready=true;drawn=null};im.decode().then(ok,()=>{if(im.complete&&im.naturalWidth)ok()});return pages[i]=im};
 loadPage(0);
 // every pose: i = frame index, x = how far it looks right (-1 left .. 1 right), y = up (-1) .. down (1), m = drawn mirrored
 const REST={i:0,x:0,y:0,rest:1};                                       // standing upright, smiling
@@ -784,7 +786,7 @@ const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.cl
 new ResizeObserver(fit).observe(cv);fit();
 
 const blit=(i,m,a)=>{
-  const im=pages[i>>4];if(!im||!im.complete||!im.naturalWidth)return false;
+  const im=pages[i>>4];if(!im||!im.ready)return false;
   const c=i&15,[w,h]=size;
   cx.globalAlpha=a;
   if(m){cx.save();cx.translate(w,0);cx.scale(-1,1)}
@@ -805,7 +807,7 @@ const tick=now=>{
   const k=1-Math.pow(.86,Math.min(200,now-(lastT||now))/16.7);lastT=now;
   cur.x+=(tgt.x-cur.x)*k;cur.y+=(tgt.y-cur.y)*k;
   if(waveAsk&&waveAt<0){
-    if(pages.slice(3).every(p=>p&&p.complete&&p.naturalWidth)){waveAt=now;waveAsk=0}
+    if(pages.slice(3).every(p=>p&&p.ready)){waveAt=now;waveAsk=0}
     else if(now-waveAsk>3000)waveAsk=0;
   }
   if(waveAt>=0){
