@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arun Kumar Kamaraj</title>
+<meta name="claude:search" content="Personal portfolio website for a software engineer. A full-bleed red hero shows a cartoon of Arun that turns to follow the visitor's cursor and waves hi, followed by an at-a-glance recruiter summary, strengths, a performance case study, career timeline, projects with illustrated app screens, skills and contact. Bold red, white and near-black design, like a developer landing page or online resume.">
+<meta name="description" content="Arun Kumar Kamaraj — Software Engineer (Java, Spring Boot, Microservices, Flutter, GenAI) in Bengaluru.">
+<meta property="og:title" content="Arun Kumar Kamaraj — Software Engineer">
+<meta property="og:description" content="Backend-leaning software engineer in Bengaluru: Java, Spring Boot, microservices, Flutter and GenAI. Took an ERP report from 3 hours to 2 minutes.">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#e62600">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e62600'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, direct — an engineer who likes making slow things fast, writing for a busy recruiter.
+   IDEA: a red studio poster; the portrait on its red backdrop turns to look at you and says hi.
+   PICTURE: the cursor-following face; a 3h→2m bar figure; drawn app screens for each project.
+   COLOUR and TYPE: portrait red #e62600 dominant (white on it passes AA), white/near-black support, ink #170d0b; Archivo 800–900 + Inter.
+   LAYOUT: red hero; stats strip; at-a-glance facts; strengths; case study; journey + experience; projects; skills; red contact band. */
+:root{color-scheme:light dark;
+  --red:#e62600;--red-t:#c41f00;
+  --bg:light-dark(#fbf8f6,#140c0b);--bg2:light-dark(#ffffff,#1d1312);
+  --ink:light-dark(#170d0b,#f6eeeb);--mut:light-dark(#5f5450,#b6a7a2);
+  --line:light-dark(#eadfdb,#33241f);--chip:light-dark(#f4ece8,#281b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.lede{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{font:900 22px Archivo,sans-serif;text-decoration:none;letter-spacing:-.03em;margin-right:auto}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px}
+.links a:hover{background:rgba(255,255,255,.16)}.nav.solid .links a:hover{background:var(--chip)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:#fff;color:var(--red);border-color:#fff}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--red);color:#fff;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;min-height:min(100svh,880px);padding-top:76px}
+.hero-txt{align-self:center;padding:40px 0 64px max(5vw,16px);position:relative;z-index:2}
+.hello{font:700 19px Archivo,sans-serif;opacity:.92}
+.avail{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:8px 14px 8px 12px;border-radius:999px;background:#fff;color:#170d0b;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.avail span{width:9px;height:9px;border-radius:50%;background:#1fa855;box-shadow:0 0 0 4px rgba(31,168,85,.2)}
+
+/* process + principles */
+.ink{background:var(--ink);color:var(--bg)}
+.ink .lede{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.steps{margin:44px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{position:relative;padding:22px 18px;border-radius:20px;background:color-mix(in srgb,var(--bg) 7%,transparent);border:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
+.steps li::after{content:"";position:absolute;top:36px;right:-14px;width:14px;height:2px;background:var(--red)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:800 18px Archivo,sans-serif;margin-bottom:8px}
+.steps b i{font-style:normal;color:var(--red);margin-right:6px}
+.steps p{font-size:14.5px;opacity:.78}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.prin{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:40px;border-top:1px solid color-mix(in srgb,var(--bg) 16%,transparent)}
+.prin h3{font-size:22px}
+.prin p{margin-top:8px;font-size:15px;opacity:.72}
+@media(max-width:1000px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prin{grid-template-columns:1fr}}
+
+/* projects by stack */
+.bystack{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bystack{gap:6px 22px}
+.bystack span{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--mut)}
+.bystack b{order:-1;font:900 22px Archivo,sans-serif;color:var(--ink)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.faq>div:first-child{position:sticky;top:96px}
+@media(max-width:860px){.faq>div:first-child{position:static}}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:700 18px/1.3 Archivo,sans-serif;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font:600 20px Inter,sans-serif;transition:transform .25s,background .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--red);color:#fff}
+.faq details p{padding:0 48px 22px 0;color:var(--mut)}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:var(--ink);color:var(--bg);padding:56px max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h4{margin:0 0 12px;font:700 14px Inter,sans-serif;opacity:.6}
+.fgrid a{display:block;text-decoration:none;padding:5px 0;font-size:15px}
+.fgrid a:hover{color:var(--red)}
+.fbrand b{display:block;font:900 30px Archivo,sans-serif;letter-spacing:-.03em}
+.fbrand p{margin-top:10px;opacity:.72;max-width:34ch}
+.fgrid .fbrand .avail{display:inline-flex;margin:18px 0 0;padding:8px 14px 8px 12px;color:#170d0b}
+.fgrid .fbrand .avail:hover{color:#170d0b}
+.fbase{margin-top:44px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 16%,transparent);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;opacity:.65}
+@media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbrand{grid-column:1/-1}}
+.name{font-size:clamp(56px,8vw,124px);font-weight:900;letter-spacing:-.045em;line-height:.9;margin:10px 0 22px}
+.role{font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:36ch}
+.role b{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.tags span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.14)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.where{margin-top:28px;font-size:14px;opacity:.88;display:flex;align-items:center;gap:8px}
+.quick{display:flex;gap:18px;margin-top:12px;font-size:14px;font-weight:700}
+.quick a{color:#fff;text-underline-offset:4px;text-decoration-thickness:1.5px;padding:6px 0}
+.quick a:hover{text-decoration-thickness:3px}
+.where i{flex:none;width:9px;height:9px;border-radius:50%;background:#fff;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+
+.stage{position:relative;align-self:end;justify-self:end;width:min(calc(100% + 12vw),920px,calc((min(100svh,880px) - 92px)*960/670))}
+.face{position:relative;aspect-ratio:960/670;cursor:pointer;overflow:hidden;
+  --mk:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent 0,#000 6%);
+  -webkit-mask-image:var(--mk);mask-image:var(--mk);-webkit-mask-composite:source-in;mask-composite:intersect}
+.face canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s;will-change:transform}
+.face.ready canvas{opacity:1}
+.bubble{position:absolute;right:3%;top:8%;z-index:3;background:#fff;color:#170d0b;font:800 clamp(17px,1.8vw,22px)/1.2 Archivo,sans-serif;padding:14px 18px;border-radius:20px 20px 20px 6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);max-width:15ch;transform-origin:0 100%;transform:scale(.6) translateY(10px);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;pointer-events:none}
+.bubble.show{transform:none;opacity:1}
+.hint{position:absolute;right:16px;bottom:14px;z-index:3;font-size:13px;font-weight:600;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:999px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-txt{padding:28px max(5vw,16px) 8px}
+  .stage{justify-self:center;margin-top:-8px;width:100%}
+}
+
+/* stats */
+.stats{background:var(--ink);color:var(--bg)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stat{padding:28px 20px;border-left:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:900 clamp(30px,3.4vw,44px)/1 Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:14px;opacity:.75}
+@media(max-width:860px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}.stat:last-child{grid-column:1/-1}}
+
+/* about + at a glance */
+.glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.facts{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:8px clamp(18px,3vw,32px)}
+.facts div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--mut);font-size:14px;font-weight:600}
+.facts dd{margin:0;font-weight:500}
+@media(max-width:560px){.facts div{grid-template-columns:1fr;gap:2px}}
+.about .lede{margin-top:18px}
+.how{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.how svg{width:22px;height:22px;color:var(--red);margin-top:2px}
+@media(max-width:860px){.glance{grid-template-columns:1fr}}
+
+/* strengths */
+.str{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.st{padding:26px;border-radius:22px;background:var(--bg);border:1px solid var(--line)}
+.st .ic{width:48px;height:48px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.st .ic svg{width:26px;height:26px}
+.st p{color:var(--mut);margin-top:10px;font-size:15px}
+.st b{display:block;margin-top:14px;font:800 15px Archivo,sans-serif;color:var(--red-t)}
+
+/* case study */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.fig-card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.big{font:900 clamp(48px,7vw,96px)/.95 Archivo,sans-serif;letter-spacing:-.04em;color:var(--red);white-space:nowrap}
+.big small{font-size:.42em;color:var(--ink)}
+.bars{margin-top:26px;display:grid;gap:16px}
+.bar label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:6px}
+.bar label b{color:var(--ink);white-space:nowrap}
+.track{height:18px;border-radius:999px;background:var(--chip);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--ink);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.track i.r{background:var(--red);min-width:14px}
+.points{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.points li{padding-left:28px;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--red)}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+
+/* journey + experience */
+.journey{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.journey::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line)}
+.ms{position:relative;padding:30px 14px 0 0}
+.ms::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--bg2);border:4px solid var(--ink)}
+.ms.now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+.ms b{display:block;font:800 15px Archivo,sans-serif;color:var(--red-t)}
+.ms span{display:block;font-weight:600;margin-top:4px;line-height:1.35}
+.ms em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px}
+@media(max-width:760px){.journey{grid-template-columns:1fr;gap:18px}.journey::before{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.ms{padding:0 0 0 34px}}
+.tl{margin-top:48px}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(16px,4vw,48px);padding:32px 0;border-top:1px solid var(--line)}
+.when{font-weight:600;color:var(--mut);font-size:15px}
+.when em{display:block;font-style:normal;color:var(--red-t);font-weight:700;margin-top:4px}
+.job h3{font-size:24px}
+.co{color:var(--mut);margin:6px 0 14px}
+.job ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.job li::marker{color:var(--red)}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+.domain{margin-top:8px;padding:22px 24px;border-radius:20px;background:var(--chip);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.domain strong{margin-right:6px}
+.domain span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+
+/* projects */
+.feat{margin-top:44px;border-radius:28px;background:var(--ink);color:var(--bg);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px)}
+.feat .lede{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:14px}
+.stack-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack-l span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.flow{display:grid;gap:10px;align-content:center}
+.node{border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 9%,transparent);border:1px solid color-mix(in srgb,var(--bg) 16%,transparent)}
+.node b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.node span{font-size:13px;opacity:.72}
+.node.r{background:var(--red);border-color:var(--red);color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arrow{text-align:center;opacity:.5;font-size:14px;line-height:1}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+
+.pgrid{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+.proj{display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:var(--bg);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 22px 44px -26px rgba(243,42,2,.6)}
+.shot{height:330px;display:grid;place-items:center;overflow:hidden;position:relative}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ptop{display:flex;align-items:center;gap:12px}
+.ptop img,.ptop .ico{width:44px;height:44px;border-radius:12px;flex:none;object-fit:cover}
+.ptop .ico{display:grid;place-items:center;color:#fff}
+.ptop .ico svg{width:24px;height:24px}
+.ptop h3{font-size:22px}
+.ptop small{display:block;font:500 14px Inter,sans-serif;color:var(--mut);margin-top:2px}
+.pbody p{color:var(--mut);font-size:15px}
+.pbody ul{margin:2px 0 0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+.pbody li::marker{color:var(--red)}
+.pfoot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pfoot .stack-l{margin:0}
+.pfoot .stack-l span{font-size:12px}
+.lnk{font-weight:700;font-size:14px;text-decoration:none;color:var(--red-t);white-space:nowrap;padding:10px 0}
+.lnk:hover{text-decoration:underline}
+
+/* phone + browser mockups */
+.phone{width:196px;height:390px;border-radius:30px;background:#0d0d10;padding:9px;box-shadow:0 30px 50px -24px rgba(0,0,0,.55);transform:translateY(34px) rotate(-3deg)}
+.scr{height:100%;border-radius:22px;overflow:hidden;font:500 10.5px/1.35 Inter,sans-serif;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:7px 14px 4px;font-size:9px;font-weight:700;opacity:.7}
+.appbar{padding:6px 12px 8px;font:800 14px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.appbar em{font:600 9px Inter,sans-serif;font-style:normal;opacity:.7}
+.sh-jv{background:linear-gradient(160deg,#1f2340,#7a1f2b)}
+.sh-jv .scr{background:#0f1222;color:#e8ebff}
+.msg{margin:4px 10px;padding:7px 9px;border-radius:12px;max-width:82%}
+.msg.u{margin-left:auto;background:#3a46ff;border-bottom-right-radius:4px}
+.msg.a{background:#20253f;border-bottom-left-radius:4px}
+.mic{margin:auto auto 14px;width:58px;height:58px;border-radius:50%;background:#ff3d57;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,61,87,.22),0 0 0 16px rgba(255,61,87,.1)}
+.mic svg{width:24px;height:24px;color:#fff}
+.lv{display:flex;gap:3px;justify-content:center;align-items:end;height:16px;margin-bottom:6px}
+.lv i{width:3px;border-radius:2px;background:#8f9bff;animation:lv 1s ease-in-out infinite}
+.lv i:nth-child(2){animation-delay:.15s}.lv i:nth-child(3){animation-delay:.3s}.lv i:nth-child(4){animation-delay:.45s}.lv i:nth-child(5){animation-delay:.6s}
+@keyframes lv{0%,100%{height:4px}50%{height:16px}}
+.sh-rl{background:linear-gradient(160deg,#c9d6e8,#3d5478)}
+.sh-rl .scr{background:#f3f6fb;color:#1d2a3e}
+.sh-rl .appbar{background:#33476a;color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
+.kpi{background:#fff;border-radius:10px;padding:7px 8px;box-shadow:0 1px 0 #e2e8f2}
+.kpi em{display:block;font-style:normal;font-size:8.5px;color:#66748a}
+.kpi b{font:800 13px Archivo,sans-serif}
+.row{display:flex;justify-content:space-between;align-items:center;margin:0 10px 5px;background:#fff;border-radius:9px;padding:7px 8px;box-shadow:0 1px 0 #e2e8f2}
+.row small{display:block;font-size:8.5px;color:#66748a}
+.tg{font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.ok{background:#dff5e6;color:#17733a}.due{background:#fff0d6;color:#9a5b00}.od{background:#ffe0dc;color:#b42318}
+.sh-tm{background:linear-gradient(160deg,#f3ead7,#b08a3e)}
+.sh-tm .scr{background:#fbf7ef;color:#1c2b5a}
+.stages{display:flex;gap:4px;padding:0 10px 8px;overflow:hidden}
+.stages span{flex:none;font-size:8.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:#e9e0cc}
+.stages span.a{background:#1c3f9e;color:#fff}
+.oc{margin:0 10px 6px;background:#fff;border-radius:10px;padding:8px;border-left:3px solid #c39a45;box-shadow:0 1px 0 #ece3cf}
+.oc b{font-size:11px}
+.oc div{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:3px}
+.sh-erp{background:linear-gradient(160deg,#d9f0ea,#1f6f62)}
+.browser{width:88%;max-width:470px;height:280px;border-radius:14px;background:#fff;box-shadow:0 30px 50px -24px rgba(0,0,0,.55);overflow:hidden;transform:translateY(40px);display:flex;flex-direction:column;color:#16302b;font:500 10px/1.35 Inter,sans-serif}
+.bbar{display:flex;gap:5px;padding:9px 12px;background:#eef2f1}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#d0d7d5}
+.bbody{display:flex;flex:1;min-height:0}
+.side{width:96px;flex:none;background:#173f38;color:#cfe6e0;padding:10px 8px;display:grid;align-content:start;gap:3px}
+.side span{padding:4px 7px;border-radius:6px}
+.side span.a{background:#2b7a6b;color:#fff;font-weight:700}
+.main{flex:1;padding:10px 12px}
+.main h4{margin:0 0 8px;font:800 13px Archivo,sans-serif}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.sg div{border:1px solid #e3ebe9;border-radius:8px;padding:6px}
+.sg em{display:block;font-style:normal;font-size:8.5px;color:#5c726d}
+.sg b{font:800 12px Archivo,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font-size:9.5px}
+.tbl th{text-align:left;color:#5c726d;font-weight:600;padding:4px 3px;border-bottom:1px solid #e3ebe9}
+.tbl td{padding:5px 3px;border-bottom:1px solid #f0f4f3}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+@media(max-width:480px){.side{width:74px;font-size:9px}.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl td:nth-child(2),.tbl th:nth-child(2){display:none}}
+.more{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.more .lab{font-weight:700;margin-right:4px}
+.more a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;text-decoration:none;padding:0 16px;border-radius:999px;background:var(--chip)}
+.more a:hover{background:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+
+/* skills */
+.skills{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.sk{padding:22px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.sk h3{font-size:17px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 11px;border-radius:8px;background:var(--chip)}
+.chips span.k{background:var(--ink);color:var(--bg);font-weight:600}
+.edu{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.edu .sk p{color:var(--mut)}
+.edu .sk b{font-family:Archivo,sans-serif;font-size:19px;display:block;color:var(--ink);margin-bottom:4px}
+
+/* contact */
+.contact{background:var(--red);color:#fff;text-align:center}
+.contact h2{font-size:clamp(40px,6.4vw,84px);font-weight:900;letter-spacing:-.04em}
+.contact .lede{color:rgba(255,255,255,.9);margin:18px auto 32px}
+.mail{display:inline-block;font:800 clamp(20px,3vw,34px) Archivo,sans-serif;color:#fff;text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
+.socials{margin-top:34px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.socials .btn{border-color:rgba(255,255,255,.6)}
+.socials .btn:hover{background:#fff;color:var(--red)}
+.copied{min-height:22px;margin-top:10px;font-size:14px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top">AK.</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#work">Impact</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn" href="assets/Arun_Kumar_Kamaraj_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-txt">
+    <a class="avail" href="#contact"><span></span>Open to the right role</a>
+    <p class="hello">Hi there, I'm</p>
+    <h1 class="name">Arun Kumar Kamaraj</h1>
+    <p class="role"><b>Software engineer</b> building ERP products in Java &amp; Spring Boot, who loves turning a 3-hour report into a 2-minute one.</p>
+    <div class="tags"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>Flutter</span><span>GenAI · RAG</span></div>
+    <div class="cta">
+      <a class="btn fill" href="#projects">See my work</a>
+      <a class="btn" href="assets/Arun_Kumar_Kamaraj_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+    <p class="where"><i></i>Associate Product Developer at CertusOne · Bengaluru · Open to relocation</p>
+    <p class="quick"><a href="mailto:arunkumarkamaraj@outlook.in">Email</a><a href="https://www.linkedin.com/in/arunkumarkamaraj" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Arun5123" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+  <div class="stage">
+    <div class="face" id="face" role="button" tabindex="0" aria-label="Cartoon of Arun. Click to say hi.">
+      <canvas id="faceCv" role="img" aria-label="Animated cartoon of Arun Kumar Kamaraj, with glasses and a red checked shirt, turning to look at your cursor"></canvas>
+    </div>
+    <div class="bubble" id="bubble" aria-live="polite">Hi! I'm Arun</div>
+    <div class="hint" id="hint">Move your cursor, I'll follow it · click to say hi</div>
+  </div>
+</header>
+
+<section class="stats" aria-label="Highlights">
+  <div class="wrap">
+    <div class="stat"><b>2+ yrs</b><span>building ERP software</span></div>
+    <div class="stat"><b>12+</b><span>ERP modules shipped</span></div>
+    <div class="stat"><b>16+</b><span>clients on the product</span></div>
+    <div class="stat"><b>400+</b><span>production issues fixed</span></div>
+    <div class="stat"><b>90×</b><span>faster report (3 h → 2 min)</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap glance">
+    <div class="about rv">
+      <h2>About me</h2>
+      <p class="lede">I'm a backend-leaning software engineer with 2+ years on ERP products, including a nine-month internship. At CertusOne I build features across 12+ modules that 16+ client businesses run on: Spring Boot and Apache OFBiz services, the REST APIs, and the Flutter screens on top.</p>
+      <p class="lede">The work I enjoy most is performance: finding why something is slow and fixing it properly. Outside work I build Flutter apps for small businesses, and I'm going deeper into GenAI with a retrieval-augmented assistant built on Spring AI and pgvector.</p>
+      <ul class="how">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Unit tests and code review on every release</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Builds configurable modules, so one feature serves many clients without custom code</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>At home in production support: 400+ bugs and API defects fixed</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Runs knowledge-transfer sessions to bring new teammates up to speed</span></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h3 style="font-size:22px;margin:6px 0 16px">At a glance</h3>
+      <dl class="facts">
+        <div><dt>Current role</dt><dd>Associate Product Developer, CertusOne Software Technologies (Sep 2026 – present)</dd></div>
+        <div><dt>Experience</dt><dd>2+ years in ERP software, including a 9-month internship</dd></div>
+        <div><dt>Location</dt><dd>Bengaluru, Karnataka, India · open to relocation</dd></div>
+        <div><dt>Core stack</dt><dd>Java, Spring Boot, Apache OFBiz, REST APIs, MySQL, PostgreSQL, Flutter</dd></div>
+        <div><dt>Domain</dt><dd>ERP: AP, AR, Sales, Finance, Procurement, HR, Workflow; Tally integrations</dd></div>
+        <div><dt>Education</dt><dd>B.E. Computer Science, 2025 · CGPA 8.42/10</dd></div>
+        <div><dt>Certified</dt><dd>Google Cloud Associate Cloud Engineer</dd></div>
+        <div><dt>Looking for</dt><dd>Backend, full-stack or GenAI software engineering roles</dd></div>
+      </dl>
+      <div class="cta" style="margin-top:18px">
+        <a class="btn red" href="assets/Arun_Kumar_Kamaraj_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="strengths">
+  <div class="wrap">
+    <h2 class="rv">What I bring to a team</h2>
+    <div class="str" id="str"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap case">
+    <div class="rv">
+      <h2>The part I enjoy most: making slow things fast</h2>
+      <p class="lede">At CertusOne, one ERP report took three hours to run. I rewrote its queries and changed the data structures behind it. It now finishes in about two minutes.</p>
+      <ul class="points">
+        <li>Rewrote MySQL and PostgreSQL queries at Xmplar, making them up to 3× faster and cutting API response times.</li>
+        <li>Split a monolithic ERP into independently deployable Spring Boot microservices, so each module ships on its own.</li>
+        <li>Tightened validation, auth and error handling in Tally and third-party integrations to stop recurring post-release issues.</li>
+      </ul>
+    </div>
+    <div class="fig-card rv" aria-label="Report runtime before and after">
+      <div class="big">3 h <small>→</small> 2 min</div>
+      <p class="lede" style="margin-top:8px">Report runtime, before and after the rewrite</p>
+      <div class="bars">
+        <div class="bar"><label>Before <b>180 min</b></label><div class="track"><i data-w="100"></i></div></div>
+        <div class="bar"><label>After <b>2 min · 90× faster</b></label><div class="track"><i class="r" data-w="1.6"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink" id="process">
+  <div class="wrap">
+    <h2 class="rv">How I work, from ticket to release</h2>
+    <p class="lede rv">The same loop I follow at CertusOne for every feature, whether it's a new ERP module or a fix for one client.</p>
+    <ol class="steps rv">
+      <li><b><i>1</i>Understand</b><p>Turn a customer request into a requirement that can serve every client, not just the one who asked.</p></li>
+      <li><b><i>2</i>Design</b><p>Shape the data and the REST API first, so web and mobile work from the same contract.</p></li>
+      <li><b><i>3</i>Build</b><p>Spring Boot and OFBiz services, then the Flutter screens, with unit tests written alongside.</p></li>
+      <li><b><i>4</i>Review &amp; release</b><p>Code review on every change, and key endpoints tuned before each release goes out.</p></li>
+      <li><b><i>5</i>Support</b><p>Watch it in production, fix issues fast, and share what I learn with the team.</p></li>
+    </ol>
+    <div class="prin rv">
+      <div><h3>Measure, then optimise</h3><p>The 3-hour report got fast by finding the real bottleneck, not by guessing.</p></div>
+      <div><h3>Configure, don't fork</h3><p>One feature should serve many clients without custom code for each.</p></div>
+      <div><h3>Tested and reviewed</h3><p>Every release ships with unit tests and a second pair of eyes.</p></div>
+      <div><h3>Show your sources</h3><p>My RAG assistant flags any answer it can't back with a policy section.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <h2 class="rv">Career journey</h2>
+    <p class="lede rv">From a computer science degree to shipping ERP features that client businesses run on every day.</p>
+    <div class="journey rv" id="journey"></div>
+    <div class="tl" id="jobs"></div>
+    <div class="domain rv"><strong>ERP modules I've worked on</strong><span>Accounts Payable</span><span>Accounts Receivable</span><span>Sales</span><span>Finance</span><span>Procurement</span><span>HR</span><span>Workflow</span><span>Tally integration</span></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="rv">Projects</h2>
+    <p class="lede rv">What I build outside work: a GenAI assistant, an Android voice assistant, Flutter apps for small businesses and a full-stack ERP suite.</p>
+    <div class="bystack rv" aria-label="Projects by technology"><span>Flutter apps <b>4</b></span><span>TypeScript <b>3</b></span><span>Java <b>2</b></span><span>AI-powered <b>3</b></span><span>PostgreSQL <b>3</b></span></div>
+
+    <article class="feat rv">
+      <div>
+        <span class="pill">In progress · personal project</span>
+        <h3 style="font-size:clamp(26px,3vw,36px)">ERP Policy Assistant (RAG)</h3>
+        <p class="lede">An assistant that answers finance and procurement policy questions and points to the exact policy section behind each answer.</p>
+        <ul class="points">
+          <li>Hybrid retrieval: vector search plus PostgreSQL full-text, fused with Reciprocal Rank Fusion, so it handles both paraphrased questions and exact terms like “GRN”.</li>
+          <li>Citations are checked in code. An answer without a citation gets flagged.</li>
+          <li>A labelled set of 32 questions (Hit@k, MRR) measures every retrieval change.</li>
+        </ul>
+        <div class="stack-l"><span>Java</span><span>Spring AI</span><span>PostgreSQL</span><span>pgvector</span><span>Ollama</span></div>
+      </div>
+      <div class="flow" aria-label="Retrieval pipeline">
+        <div class="node"><b>Policy question</b><span>“When do we raise a GRN for partial delivery?”</span></div>
+        <div class="arrow">↓</div>
+        <div class="pair">
+          <div class="node"><b>Vector search</b><span>pgvector · meaning</span></div>
+          <div class="node"><b>Full-text search</b><span>PostgreSQL · exact terms</span></div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="node"><b>Reciprocal Rank Fusion</b><span>merge both ranked lists · optional LLM re-rank</span></div>
+        <div class="arrow">↓</div>
+        <div class="node r"><b>Answer + cited section</b><span>uncited answers are flagged</span></div>
+      </div>
+    </article>
+
+    <div class="pgrid">
+      <article class="proj rv">
+        <div class="shot sh-jv" aria-hidden="true">
+          <div class="phone"><div class="scr">
+            <div class="sbar"><span>9:41</span><span>Tamil · English</span></div>
+            <div class="appbar">Jarvis <em>Listening…</em></div>
+            <div class="msg u">Send a WhatsApp message to Ravi saying I'll be late</div>
+            <div class="msg a">Tamil or English? I'll fix the grammar and read it back.</div>
+            <div class="msg u">ரவியை அழை</div>
+            <div class="msg a">Calling Ravi…</div>
+            <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+            <div class="lv"><i></i><i></i><i></i><i></i><i></i></div>
+          </div></div>
+        </div>
+        <div class="pbody">
+          <div class="ptop"><span class="ico" style="background:#3a46ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h3>Jarvis Voice Assistant</h3><small>Android app · VoiceAssistantApp</small></div></div>
+          <p>A hands-free Tamil and English assistant for Android that needs no API key or paid service.</p>
+          <ul>
+            <li>Wake word, calls, SMS, alarms, reminders and notes by voice</li>
+            <li>Reads notifications and email, and drafts replies you confirm</li>
+            <li>Tracks expenses and budgets; translates on device with ML Kit</li>
+          </ul>
+          <div class="pfoot"><div class="stack-l"><span>Java</span><span>Android</span><span>Speech</span><span>ML Kit</span></div><a class="lnk" href="https://github.com/Arun5123/VoiceAssistantApp" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="shot sh-rl" aria-hidden="true">
+          <div class="phone" style="transform:translateY(34px) rotate(3deg)"><div class="scr">
+            <div class="appbar" style="padding-top:12px">RentLedger <em>December</em></div>
+            <div class="kpis">
+              <div class="kpi"><em>Collected</em><b>₹1,24,500</b></div>
+              <div class="kpi"><em>Pending dues</em><b>₹18,000</b></div>
+              <div class="kpi"><em>Properties</em><b>6</b></div>
+              <div class="kpi"><em>EB units</em><b>142</b></div>
+            </div>
+            <div class="row"><div><b>Flat 2A</b><small>Kumar · rent + EB</small></div><span class="tg ok">Paid</span></div>
+            <div class="row"><div><b>Shop 1</b><small>Devi · due 5 Dec</small></div><span class="tg due">Due</span></div>
+            <div class="row"><div><b>Flat 3B</b><small>Exit settlement</small></div><span class="tg od">Settle</span></div>
+            <div class="row"><div><b>Flat 1C</b><small>Ravi · advance held</small></div><span class="tg ok">Paid</span></div>
+          </div></div>
+        </div>
+        <div class="pbody">
+          <div class="ptop"><img src="assets/logos/rent-ledger.jpg" alt=""><div><h3>RentLedger</h3><small>Flutter app · rent-ledger</small></div></div>
+          <p>Property and tenant management for landlords in India, from monthly rent to the day a tenant moves out.</p>
+          <ul>
+            <li>Rental income, expenses and sub-meter electricity calculations</li>
+            <li>Automated exit settlements with pro-rata rent and deductions</li>
+            <li>Works offline: a durable write queue syncs to Firestore later</li>
+          </ul>
+          <div class="pfoot"><div class="stack-l"><span>Flutter</span><span>Riverpod</span><span>Firestore</span><span>Cloud Functions</span></div><a class="lnk" href="https://github.com/Arun5123/rent-ledger" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="shot sh-tm" aria-hidden="true">
+          <div class="phone"><div class="scr">
+            <div class="appbar" style="padding-top:12px">Production <em>8 active</em></div>
+            <div class="stages"><span>Pending 2</span><span class="a">Cutting 3</span><span>Stitching 2</span><span>Ready 1</span></div>
+            <div class="oc"><b>Bridal blouse · Priya</b><div><small>Princess cut · 2 items</small><span class="tg od">Overdue</span></div></div>
+            <div class="oc"><b>Kurti set · Meena</b><div><small>Advance ₹800 paid</small><span class="tg due">Due today</span></div></div>
+            <div class="oc"><b>Men's shirt · Karthik</b><div><small>Measurements v2</small><span class="tg ok">Due Fri</span></div></div>
+            <div class="oc" style="border-left-color:#1c3f9e"><b>Lehenga · Divya</b><div><small>Trial ready · WhatsApp sent</small><span class="tg ok">On track</span></div></div>
+          </div></div>
+        </div>
+        <div class="pbody">
+          <div class="ptop"><img src="assets/logos/tailor-mate.png" alt=""><div><h3>Tailor Mate</h3><small>Flutter app · tailor-mate</small></div></div>
+          <p>An offline-first studio manager for tailoring boutiques, from taking measurements to handing over the garment.</p>
+          <ul>
+            <li>Kanban pipeline: Pending → Cutting → Stitching → Ready → Delivered</li>
+            <li>Versioned measurement profiles and multi-item orders</li>
+            <li>Payment ledger with audit trail, PDF receipts and WhatsApp updates</li>
+          </ul>
+          <div class="pfoot"><div class="stack-l"><span>Flutter</span><span>Riverpod</span><span>Supabase</span><span>PostgreSQL</span></div><a class="lnk" href="https://github.com/Arun5123/tailor-mate" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="proj rv">
+        <div class="shot sh-erp" aria-hidden="true">
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i></div>
+            <div class="bbody">
+              <div class="side"><span>Dashboard</span><span>Products</span><span class="a">Inventory</span><span>Sales</span><span>Purchases</span><span>Manufacturing</span><span>Reports</span></div>
+              <div class="main">
+                <h4>Inventory</h4>
+                <div class="sg"><div><em>Stock value</em><b>₹8.4L</b></div><div><em>Low stock</em><b>12</b></div><div><em>Open POs</em><b>7</b></div><div><em>Work orders</em><b>5</b></div></div>
+                <table class="tbl"><thead><tr><th>Item</th><th>Warehouse</th><th>Qty</th></tr></thead>
+                <tbody><tr><td>Steel rod 12mm</td><td>Main</td><td>1,240</td></tr><tr><td>Bearing 6204</td><td>Main</td><td>86</td></tr><tr><td>Motor housing</td><td>Plant 2</td><td>34</td></tr><tr><td>Copper wire</td><td>Plant 2</td><td>510</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="ptop"><span class="ico" style="background:#1f6f62"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><h3>CRM &amp; Manufacturing ERP</h3><small>Full-stack suite · ERP</small></div></div>
+          <p>A full-stack CRM and manufacturing ERP that runs on web, desktop and mobile from one Flutter codebase.</p>
+          <ul>
+            <li>Products, inventory, sales, purchases, manufacturing and reports</li>
+            <li>Node.js + TypeScript REST API with JWT auth and role-based access</li>
+            <li>A shared design system keeps every screen consistent</li>
+          </ul>
+          <div class="pfoot"><div class="stack-l"><span>Flutter</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span></div><a class="lnk" href="https://github.com/Arun5123/ERP" target="_blank" rel="noopener">View code →</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">App screens are illustrations drawn from each project's features, with sample data.</p>
+
+    <div class="more rv">
+      <span class="lab">More on GitHub:</span>
+      <a href="https://github.com/Arun5123/Deploy-Orchestrator" target="_blank" rel="noopener">Deploy Orchestrator</a>
+      <a href="https://github.com/Arun5123/Flutter-UI-Generator" target="_blank" rel="noopener">Flutter UI Generator</a>
+      <a href="https://github.com/Arun5123/Personal-Finance-Tracker" target="_blank" rel="noopener">Personal Finance Tracker</a>
+      <a href="https://github.com/Arun5123?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2 class="rv">Skills &amp; toolkit</h2>
+    <p class="lede rv">Dark chips are what I use every day at work.</p>
+    <div class="skills" id="skillGrid"></div>
+    <div class="edu">
+      <div class="sk rv"><h3>Practices</h3><div class="chips"><span>JWT auth</span><span>OOP</span><span>Data structures &amp; algorithms</span><span>Unit testing</span><span>Agile</span><span>SDLC</span></div></div>
+      <div class="sk rv"><h3>Education</h3><b>B.E. Computer Science</b><p>Kamaraj College of Engineering and Technology · CGPA 8.42/10 · 2021–2025</p></div>
+      <div class="sk rv"><h3>Certifications</h3><b>Google Cloud Associate Cloud Engineer</b><p>AI Primer Certification · UiPath RPA Citizen Developer Foundation</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="rv">
+      <h2>Questions recruiters ask me</h2>
+      <p class="lede">Short answers to the things you'd want to know before a first call. Anything else, just email me.</p>
+    </div>
+    <div class="rv">
+      <details open><summary>What kind of role are you looking for?</summary><p>Software engineering roles focused on backend work (Java, Spring Boot, microservices), full-stack work with Flutter, or GenAI and RAG features built into real products.</p></details>
+      <details><summary>Have you worked on live production systems?</summary><p>Yes. The ERP product I work on at CertusOne runs 12+ modules for 16+ client businesses. Before that I split a monolithic ERP into microservices and fixed 400+ production bugs and API defects.</p></details>
+      <details><summary>What's your strongest area?</summary><p>Backend performance. I took a 3-hour report down to about 2 minutes and made slow MySQL and PostgreSQL queries up to 3× faster.</p></details>
+      <details><summary>Can you work across backend and mobile?</summary><p>Yes. I build end to end, from Spring Boot and OFBiz services and their REST APIs to the Flutter screens, with Firebase for real-time updates.</p></details>
+      <details><summary>How are you building your GenAI skills?</summary><p>By shipping. I'm building a RAG assistant with Spring AI, pgvector and Ollama that cites its sources, and I measure every retrieval change against a labelled test set.</p></details>
+      <details><summary>Where are you based, and when can you start?</summary><p>I'm in Bengaluru, Karnataka, and open to relocating for the right role. For notice period and start dates, email me and I'll reply with the details.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something fast.</h2>
+    <p class="lede">Hiring for a backend, full-stack or GenAI role? Have a slow query or an idea? Drop me a line.</p>
+    <a class="mail" href="mailto:arunkumarkamaraj@outlook.in">arunkumarkamaraj@outlook.in</a>
+    <div class="copied" id="copied" aria-live="polite"></div>
+    <div class="socials">
+      <button class="btn fill" type="button" id="copyBtn">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/arunkumarkamaraj" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Arun5123" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="tel:+918300860089">+91 83008 60089</a>
+      <a class="btn" href="assets/Arun_Kumar_Kamaraj_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><b>AK.</b><p>Software engineer building ERP products in Java, Spring Boot and Flutter. Bengaluru, India.</p><a class="avail" href="mailto:arunkumarkamaraj@outlook.in"><span></span>Open to the right role</a></div>
+      <div><h4>Site</h4><a href="#about">About</a><a href="#work">Impact</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#faq">FAQ</a></div>
+      <div><h4>Projects</h4><a href="https://github.com/Arun5123/VoiceAssistantApp" target="_blank" rel="noopener">Jarvis Voice Assistant</a><a href="https://github.com/Arun5123/rent-ledger" target="_blank" rel="noopener">RentLedger</a><a href="https://github.com/Arun5123/tailor-mate" target="_blank" rel="noopener">Tailor Mate</a><a href="https://github.com/Arun5123/ERP" target="_blank" rel="noopener">CRM &amp; ERP suite</a></div>
+      <div><h4>Connect</h4><a href="mailto:arunkumarkamaraj@outlook.in">Email</a><a href="https://www.linkedin.com/in/arunkumarkamaraj" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Arun5123" target="_blank" rel="noopener">GitHub</a><a href="assets/Arun_Kumar_Kamaraj_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+    </div>
+    <div class="fbase"><span>© <span id="yr">2026</span> Arun Kumar Kamaraj</span><span>Last updated December 2026 · Designed and built by hand</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+const strengths=[
+  {t:'Performance tuning',d:'Finding why queries and reports are slow, then fixing them with better SQL and data structures.',p:'3 h → 2 min report · queries up to 3× faster',i:'<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>'},
+  {t:'Microservices & APIs',d:'Split a monolithic ERP into Spring Boot services that deploy on their own; own the REST APIs for web and mobile.',p:'AP, AR, Sales, Finance, HR and more',i:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/>'},
+  {t:'End-to-end delivery',d:'From Spring Boot and OFBiz services through the API to the Flutter screens, with tests and review on every release.',p:'12+ modules · 16+ clients',i:'<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>'},
+  {t:'GenAI & RAG',d:'Building a cited-answer assistant with Spring AI, pgvector and Ollama, and measuring retrieval with real metrics.',p:'Hybrid search · Hit@k · MRR',i:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'}
+];
+document.getElementById('str').innerHTML=strengths.map(s=>`<div class="st rv"><div class="ic">${svg(s.i)}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><b>${esc(s.p)}</b></div>`).join('');
+
+const journey=[
+  {y:'2021',t:'Started B.E. Computer Science',s:'Kamaraj College of Engg. & Tech.'},
+  {y:'Sep 2024',t:'Full Stack Developer Intern',s:'Xmplar Management Solutions'},
+  {y:'May 2025',t:'Graduated, CGPA 8.42',s:'B.E. Computer Science'},
+  {y:'Jun 2025',t:'Junior Software Engineer',s:'Xmplar · backend'},
+  {y:'Sep 2026',t:'Associate Product Developer',s:'CertusOne · now',now:1}
+];
+document.getElementById('journey').innerHTML=journey.map(j=>`<div class="ms${j.now?' now':''}"><b>${esc(j.y)}</b><span>${esc(j.t)}</span><em>${esc(j.s)}</em></div>`).join('');
+
+const jobs=[
+  {role:'Associate Product Developer',co:'CertusOne Software Technologies · Bengaluru',when:'Sep 2026 – Present',tag:'Current role',pts:[
+    'Build and ship features across 12+ ERP modules used by 16+ clients, end to end from Spring Boot and OFBiz services to Flutter screens.',
+    'Took a slow report from 3 hours to 2 minutes by rewriting its queries and changing the data structures behind it.',
+    'Turn customer requests into configurable modules, so one feature can serve many clients without custom code.',
+    'Own the REST APIs that keep web and mobile in sync, with unit tests and code review on every release.']},
+  {role:'Junior Software Engineer (Backend)',co:'Xmplar Management Solutions',when:'Jun 2025 – Aug 2026',tag:'1 yr 3 mos',pts:[
+    'Split a monolithic ERP into independently deployable Spring Boot microservices (AP, AR, Sales, Finance, Procurement, HR, Workflow and more), cutting downtime and letting each module ship on its own.',
+    'Rewrote slow MySQL and PostgreSQL queries, making them up to 3× faster and cutting API response times.',
+    'Fixed recurring post-release issues in Tally and third-party integrations by tightening validation, authentication and error handling.',
+    'Connected Flutter apps to backend services, with Firebase for real-time updates, so users could handle ERP tasks from their phones.',
+    'Ran knowledge-transfer sessions to bring new teammates up to speed on ERP modules.']},
+  {role:'Full Stack Developer Intern',co:'Xmplar Management Solutions · final year',when:'Sep 2024 – May 2025',tag:'9 months',pts:[
+    'Wrote backend features in Java and Spring Boot that went live in production ERP modules.',
+    'Tracked down and fixed 400+ bugs and production API defects, and tuned key endpoints before each release.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job rv"><div class="when">${esc(j.when)}<em>${esc(j.tag)}</em></div><div><h3>${esc(j.role)}</h3><p class="co">${esc(j.co)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join('');
+
+const skills=[
+  ['Languages',['Java','SQL','Dart','Python','JavaScript'],['Java','SQL','Dart']],
+  ['Backend & frameworks',['Spring Boot','Apache OFBiz','REST APIs','Microservices','System design','Node.js'],['Spring Boot','Apache OFBiz','REST APIs']],
+  ['AI & machine learning',['Generative AI','LLMs','RAG','Prompt engineering','Spring AI','pgvector','Ollama','Deep learning','Computer vision'],[]],
+  ['Mobile & frontend',['Flutter','Firebase (Firestore, Auth, FCM)','React'],['Flutter']],
+  ['Databases',['MySQL','PostgreSQL','Query optimization','MongoDB','Redis'],['MySQL','PostgreSQL','Query optimization']],
+  ['Cloud, DevOps & tools',['Google Cloud','Docker','Git & GitHub','RabbitMQ','Postman','Swagger'],['Git & GitHub','Postman']]
+];
+document.getElementById('skillGrid').innerHTML=skills.map(([h,l,k])=>`<div class="sk rv"><h3>${esc(h)}</h3><div class="chips">${l.map(s=>`<span${k.includes(s)?' class="k"':''}>${esc(s)}</span>`).join('')}</div></div>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
+const navIO=new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-70px 0px 0px 0px'});
+navIO.observe(hero);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%');revIO.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>revIO.observe(el));
+
+// ---- the face: frames cut from Arun's cartoon videos; the pose nearest the cursor is shown, with a soft cross-fade ----
+const face=document.getElementById('face'),bubble=document.getElementById('bubble'),hint=document.getElementById('hint');
+const cv=document.getElementById('faceCv'),cx=cv.getContext('2d');
+if(matchMedia('(hover: none)').matches)hint.textContent='Tap me to say hi';
+
+// sprite pages: 4x4 frames of 640x447 each. Page 0 (resting smile + first poses) loads first, the "hi" wave last
+const FW=640,FH=447,NP=6,pages=[];
+const loadPage=i=>{if(pages[i])return pages[i];const im=new Image();im.decoding='async';im.src=`assets/face/p${i}.webp`;return pages[i]=im};
+loadPage(0);
+// every pose: i = frame index, x = how far it looks right (-1 left .. 1 right), y = up (-1) .. down (1), m = drawn mirrored
+const REST={i:0,x:0,y:0,rest:1};                                       // standing upright, smiling
+const P=[];
+for(let k=0;k<=17;k++)P.push({i:1+k,x:k/17,y:0});                      // front -> three-quarter turn to its right
+for(let k=0;k<=18;k++)P.push({i:19+k,x:-(18-k)/18,y:0});               // three-quarter turn to its left -> front
+for(let k=0;k<=9;k++){const t=(9-k)/9.5,x=.1+.65*t,y=-1+.2*t;          // looking up, over its shoulder -> straight up
+  P.push({i:38+k,x,y});P.push({i:38+k,x:-x,y,m:1})}
+for(let k=0;k<=6;k++)P.push({i:48+k,x:0,y:.28+k/6*.67});               // eyes and head lowering
+const WAVE0=55,WAVEN=39;                                               // the "hi" wave clip, 12 fps
+
+const tgt={x:0,y:0},cur={x:0,y:0};
+let waveAsk=0,lastMove=-1e9,moved=false,visible=true,shown=REST,prev=null,fadeAt=0,fadeDur=1,waveAt=-1,size=[0,0];
+
+window.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'&&!face.contains(e.target))return;
+  const r=face.getBoundingClientRect();
+  if(r.bottom<0)return;
+  const dx=e.clientX-(r.left+r.width*.53),dy=e.clientY-(r.top+r.height*.3);
+  lastMove=performance.now();moved=true;
+  tgt.x=dx/(Math.abs(dx)+170);
+  tgt.y=dy/(Math.abs(dy)+300);
+},{passive:true});
+face.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){const r=face.getBoundingClientRect();lastMove=performance.now();moved=true;tgt.x=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.53)*2.4));tgt.y=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.3)*2.4))}});
+
+const lines=["Hi! I'm Arun","Thanks for stopping by!","Hiring? Let's talk.","Got a slow query? I'm in."];
+let hiT;
+const sayHi=()=>{
+  // play the wave clip; if its frames are still downloading, start as soon as they arrive (within 3 s)
+  for(let i=0;i<NP;i++)loadPage(i);
+  if(waveAt<0)waveAsk=performance.now();
+  bubble.textContent=lines[li++%lines.length];
+  bubble.classList.add('show');
+  clearTimeout(hiT);hiT=setTimeout(()=>bubble.classList.remove('show'),3000);
+};
+face.addEventListener('click',sayHi);
+face.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sayHi()}});
+
+let drawn=null,lastT=0;
+// resizing a canvas clears it, so force a redraw
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);size=[cv.width,cv.height];drawn=null};
+new ResizeObserver(fit).observe(cv);fit();
+
+const blit=(i,m,a)=>{
+  const im=pages[i>>4];if(!im||!im.complete||!im.naturalWidth)return false;
+  const c=i&15,[w,h]=size;
+  cx.globalAlpha=a;
+  if(m){cx.save();cx.translate(w,0);cx.scale(-1,1)}
+  cx.drawImage(im,(c&3)*FW,(c>>2)*FH,FW,FH,0,0,w,h);
+  if(m)cx.restore();
+  cx.globalAlpha=1;return true;
+};
+const dist=(p,x,y)=>(p.x-x)**2+1.6*(p.y-y)**2;
+const show=(p,now)=>{if(p===shown)return;prev=shown;shown=p;fadeAt=now;
+  fadeDur=Math.min(240,70+420*Math.sqrt(dist(prev,p.x,p.y)))};
+
+const tick=now=>{
+  requestAnimationFrame(tick);
+  if(!visible)return;
+  // until the visitor moves the mouse, and 4 s after they stop, stand still and smile
+  const resting=!moved||now-lastMove>4000;
+  if(resting){tgt.x=0;tgt.y=0}
+  const k=1-Math.pow(.86,Math.min(200,now-(lastT||now))/16.7);lastT=now;
+  cur.x+=(tgt.x-cur.x)*k;cur.y+=(tgt.y-cur.y)*k;
+  if(waveAsk&&waveAt<0){
+    if(pages.slice(3).every(p=>p&&p.complete&&p.naturalWidth)){waveAt=now;waveAsk=0}
+    else if(now-waveAsk>3000)waveAsk=0;
+  }
+  if(waveAt>=0){
+    const k=Math.floor((now-waveAt)/83);
+    if(k<WAVEN)show({i:WAVE0+k,x:0,y:0,wave:1},now);
+    else{waveAt=-1;fadeDur=260}
+  }
+  if(waveAt<0){
+    let best=REST;
+    if(!resting||Math.abs(cur.x)>.06||Math.abs(cur.y)>.06){
+      best=shown.wave||shown.rest?null:shown;let bd=best?dist(best,cur.x,cur.y)-.004:1e9;
+      for(const p of P){const d=dist(p,cur.x,cur.y);if(d<bd){bd=d;best=p}}
+    }
+    show(best,now);
+    if(prev&&prev.wave&&shown!==prev)fadeDur=260;
+  }
+  const a=prev?Math.min(1,(now-fadeAt)/fadeDur):1;
+  const key=shown.i+'/'+(shown.m|0)+'/'+a.toFixed(2);
+  if(key!==drawn){
+    if(a<1&&prev)blit(prev.i,prev.m,1);
+    if(blit(shown.i,shown.m,a<1&&prev?a:1)){drawn=key;face.classList.add('ready')}
+    if(a>=1)prev=null;
+  }
+  cv.style.transform=`translate(${cur.x*5}px,${cur.y*3}px)`;
+};
+const heroIO=new IntersectionObserver(([e])=>visible=e.isIntersecting);heroIO.observe(face);
+requestAnimationFrame(tick);
+// greet with the speech bubble only (the figure stays still); fetch the other poses once the page has settled
+pages[0].decode().catch(()=>{}).then(()=>{setTimeout(()=>{bubble.classList.add('show');hiT=setTimeout(()=>bubble.classList.remove('show'),3200)},500);
+  const more=()=>{for(let i=1;i<NP;i++)loadPage(i)};'requestIdleCallback' in window?requestIdleCallback(more,{timeout:2500}):setTimeout(more,1500)});
+let li=0;
+
+const copied=document.getElementById('copied');
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('arunkumarkamaraj@outlook.in');copied.textContent='Email copied to clipboard.'}
+  catch{copied.textContent='Copy failed. The address is arunkumarkamaraj@outlook.in.'}
+  setTimeout(()=>copied.textContent='',3000);
+});
+}
+</script>
+</body>
+</html>
