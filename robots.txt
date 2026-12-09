@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /README.md
+
+Sitemap: https://arunkumarkamaraj.pages.dev/sitemap.xml
